@@ -1,0 +1,2 @@
+- LAG() accesses a value from a preceding row.
+- LEAD() accesses a value from a following row.
