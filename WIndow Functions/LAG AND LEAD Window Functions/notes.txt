@@ -1,2 +1,8 @@
 - LAG() accesses a value from a preceding row.
 - LEAD() accesses a value from a following row.
+
+Syntax:
+    LAG(column, offset, default_value) OVER(...)
+
+Syntax:
+    LEAD(column, offset, default_value) OVER(...)
