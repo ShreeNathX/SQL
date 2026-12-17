@@ -1,0 +1,32 @@
+This is a slightly advanced part of window functions.
+
+A window frame specifies which rows around the current row are included in a window calculation.
+
+Consider this query:
+SELECT
+    emp_name,
+    salary,
+    SUM(salary) OVER(
+        ORDER BY salary
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    ) AS running_total
+FROM employees;
+
+
+This calculates a running total of salaries.
+
+
+Understanding the frame keywords
+
+Keyword	                Meaning
+UNBOUNDED PRECEDING	    Start from the first row
+CURRENT ROW	            Include the current row
+UNBOUNDED FOLLOWING	    Continue until the last row
+1 PRECEDING	            Include one preceding row
+1 FOLLOWING	            Include one following row
+
+ROWS vs RANGE
+- ROWS counts physical rows in the ordered result.
+- RANGE considers the ordering values and their peers.
+
+MySQL note: When an aggregate window function uses ORDER BY but no explicit frame, MySQL's default frame is generally RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW. Specify the frame explicitly when you need precise running calculations.
